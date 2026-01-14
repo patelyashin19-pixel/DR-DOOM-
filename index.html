@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Avengers Secret Wars Countdown</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+<style>
+@font-face {
+  font-family: "Digital";
+  src: url("https://fonts.gstatic.com/s/segment7standard/v16/JIbnV_nswMc2G0FJ0nGzJ9w.woff2");
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: black;
+}
+
+body {
+  background: url("https://i.ibb.co/39F95CBC/images.jpg") center/contain no-repeat;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* COUNTDOWN AREA */
+.countdown {
+  margin-bottom: 9vh;
+  text-align: center;
+  color: #ffd66b;
+  text-shadow:
+    0 0 6px rgba(255, 140, 0, 0.6),
+    0 0 14px rgba(255, 60, 0, 0.35); /* static burn glow */
+}
+
+/* LABELS */
+.labels {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  opacity: 0.85;
+}
+
+/* TIME */
+.time {
+  font-family: "Digital", monospace;
+  font-size: 2.4rem;
+  letter-spacing: 4px;
+  margin-top: 6px;
+}
+
+/* SUB TEXT */
+.sub {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  margin-top: 6px;
+  opacity: 0.8;
+}
+
+/* SOUND BUTTON */
+.sound {
+  margin-top: 8px;
+  font-size: 0.6rem;
+  letter-spacing: 1.5px;
+  opacity: 0.6;
+  border: none;
+  background: transparent;
+  color: #ffd66b;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .time { font-size: 2rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="countdown">
+  <div class="labels">
+    <span>DAYS</span>
+    <span>HOURS</span>
+    <span>MINUTES</span>
+    <span>SECONDS</span>
+  </div>
+
+  <div class="time">
+    <span id="days">00</span> :
+    <span id="hours">00</span> :
+    <span id="minutes">00</span> :
+    <span id="seconds">00</span>
+  </div>
+
+  <div class="sub">AVENGERS SECRET AT THE END</div>
+
+  <button class="sound" onclick="enableSound()">TAP TO ENABLE TICK</button>
+
+  <audio id="tick" src="tick.mp3" preload="auto"></audio>
+</div>
+
+<script>
+const target = new Date("December 17, 2027 00:00:00").getTime();
+let soundEnabled = false;
+
+function update() {
+  const now = Date.now();
+  const diff = target - now;
+  if (diff <= 0) return;
+
+  days.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+  hours.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+  minutes.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+  seconds.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+
+  if (soundEnabled) {
+    const tick = document.getElementById("tick");
+    tick.currentTime = 0;
+    tick.play();
+  }
+}
+
+function enableSound() {
+  soundEnabled = true;
+}
+
+update();
+setInterval(update, 1000);
+</script>
+
+</body>
+</html>
